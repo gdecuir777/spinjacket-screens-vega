@@ -29,7 +29,7 @@ import { WebView } from '@amazon-devices/webview';
 import { AudioPlayer } from '@amazon-devices/react-native-w3cmedia';
 import AsyncStorage from '@amazon-devices/react-native-async-storage__async-storage';
 import React, { useEffect, useRef, useState } from 'react';
-import { View, StyleSheet, AppState, Image, type AppStateStatus } from 'react-native';
+import { View, StyleSheet, AppState, Image, BackHandler, type AppStateStatus } from 'react-native';
 
 const TV_URL = 'https://connect.spinjacket.com/tv';
 const TOKEN_KEY = 'sj_token';
@@ -112,6 +112,8 @@ export const App = () => {
       } else if (data.type === 'sj-untoken') {
         AsyncStorage.removeItem(TOKEN_KEY).catch(() => {});
         AsyncStorage.removeItem(DEVICE_KEY).catch(() => {});
+      } else if (data.type === 'sj-exit') {
+        try { BackHandler.exitApp(); } catch (e) {}
       }
     } catch (e) {}
   };
